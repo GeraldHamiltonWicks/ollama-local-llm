@@ -174,13 +174,32 @@ The package is ESM-only. From CommonJS, use a dynamic import:
 const { createLLM } = await import("ollama-local-llm");
 ```
 
-## Try the example chat
+## Command line
+
+The package also installs a terminal chat command.
 
 ```bash
-npm run chat              # uses gemma3:1b
-npm run chat -- llama3.2  # another model
-DEBUG=1 npm run chat      # with debug logging
+npm install -g ollama-local-llm
+ollama-local-llm                              # chat with gemma3:1b
+ollama-local-llm llama3.2 --temperature 0.3   # another model
+
+# or without installing it first
+npx ollama-local-llm
 ```
+
+| Option | Description |
+| --- | --- |
+| `[model]`, `-m, --model <name>` | Model to use. Default: `gemma3:1b`. |
+| `-s, --system <text>` | System prompt. |
+| `-t, --temperature <number>` | Sampling temperature. |
+| `--host <url>` | Ollama server URL. |
+| `--no-pull` | Don't download the model if it is missing. |
+| `-d, --debug` | Print debug information. |
+| `-h, --help`, `-v, --version` | Help and version. |
+
+Inside the chat, type `/reset` to clear the conversation or `/exit` to quit (Ctrl+C works too).
+
+While developing this package, run `npm link` in its folder to get the `ollama-local-llm` command pointing at your working copy.
 
 ## Code layout
 
@@ -197,6 +216,8 @@ Each file does one thing:
 | `src/responses.js` | Reads Ollama's reply (streaming or not) as one stream of responses. |
 | `src/reply.js` | Collects the reply pieces into the final result. |
 | `src/logger.js` | The `debugLog` wrapper (does nothing when not set). |
+| `src/cli.js` | The terminal chat: argument parsing and the chat loop. |
+| `bin/cli.mjs` | Three-line launcher for the `ollama-local-llm` command. |
 
 Every conversation turn follows three steps in `llm.js`: `beginTurn` (build the request), `readChunks` (receive the reply), `completeTurn` (save it to history).
 
