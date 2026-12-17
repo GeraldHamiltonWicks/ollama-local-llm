@@ -1,17 +1,44 @@
 {
   "name": "ollama-local-llm",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node --no-warnings index.mjs"
+  "description": "Use any local LLM served by Ollama in your Node.js project with a single config object: auto-start, auto-pull, streaming, chat history and debug logging.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./package.json": "./package.json"
   },
-  "keywords": [],
+  "files": [
+    "src",
+    "types",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/llm.test.mjs",
+    "chat": "node --no-warnings examples/cli-chat.mjs"
+  },
+  "keywords": [
+    "ollama",
+    "llm",
+    "local-llm",
+    "ai",
+    "chat",
+    "gemma",
+    "llama",
+    "streaming"
+  ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
-    "@google/genai": "^3.7.0",
     "ollama": "^0.6.4"
   }
 }
